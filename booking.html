@@ -1,0 +1,102 @@
+ <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>CineBook - Booking</title>
+
+    <style>
+        body {
+            background: #101014;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .box {
+            background: #24242e;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 450px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #ff4757;
+        }
+
+        select, input {
+            padding: 13px;
+            margin: 12px 0;
+            width: 90%;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            background: #ff4757;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        a {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>🎬 Book Your Tickets</h1>
+
+    <form action="/confirm" method="post">
+
+        <p>Select Movie</p>
+
+        <select name="movie" required>
+            <option th:value="${selectedMovie}"
+                    th:text="${selectedMovie}"></option>
+            <option>Avatar</option>
+            <option>Avengers</option>
+            <option>Pushpa 2</option>
+            <option>Kalki 2898 AD</option>
+        </select>
+
+        <p>Select Show Time</p>
+
+        <select name="time" required>
+            <option>10:00 AM</option>
+            <option>2:00 PM</option>
+            <option>6:00 PM</option>
+            <option>9:00 PM</option>
+        </select>
+
+        <p>Number of Tickets</p>
+
+        <input type="number"
+               name="tickets"
+               min="1"
+               max="10"
+               value="1"
+               required>
+
+        <p>Ticket Price: ₹150 per ticket</p>
+
+        <button type="submit">
+            Confirm Booking
+        </button>
+
+    </form>
+
+    <br>
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

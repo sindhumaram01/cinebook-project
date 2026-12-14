@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>CineBook - Confirmation</title>
+
+    <style>
+        body {
+            background: #101014;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .ticket {
+            background: #24242e;
+            border: 2px solid #ff4757;
+            border-radius: 15px;
+            padding: 35px;
+            max-width: 450px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #2ecc71;
+        }
+
+        h2 {
+            color: #ff6875;
+        }
+
+        a {
+            display: inline-block;
+            background: #ff4757;
+            color: white;
+            padding: 13px 25px;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="ticket">
+
+    <h1>✓ Booking Successful!</h1>
+
+    <h2>🎬 CINEBOOK</h2>
+
+    <p>Movie:
+        <strong th:text="${movie}"></strong>
+    </p>
+
+    <p>Show Time:
+        <strong th:text="${time}"></strong>
+    </p>
+
+    <p>Number of Tickets:
+        <strong th:text="${tickets}"></strong>
+    </p>
+
+    <h2>
+        Total Amount: ₹<span th:text="${total}"></span>
+    </h2>
+
+    <p>Thank you for booking with CineBook!</p>
+
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>
